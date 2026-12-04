@@ -1,10 +1,9 @@
 # Skills Catalog
 
-A very simple website that lists Claude Code skills by ID (search + category filter), plus a messages tab with copy-ready instructions.
+A very simple website that shows a visual card per Claude Code skill (ID, icon, color, Hebrew title, description, category, tags) with search and category filter, plus a messages tab with copy-ready instructions.
 
-- Site: https://skills-catalog-eight.vercel.app
-- Catalog: `catalog/SK-NNN.json`, one entry per skill (id, title, description, category, tags). The skill files themselves stay on the owner's computer (`~/.claude/skills/`), linked by `metadata.id`.
-- Messages: managed on the site (footer → "ניהול", password in the `ADMIN_PASSWORD` env var), stored in a private Vercel Blob (`messages.json`) via `api/messages.js`.
+- Site: https://skills-catalog-eight.vercel.app (`#SK-007` highlights a card)
+- Cards: `catalog/SK-NNN.json`. The skills themselves stay on the owner's computer (`~/.claude/skills/sk-NNN-<slug>/`), linked by ID.
+- Skill builder: `tools/skill-builder/SKILL.md` (SK-000), installed on her computer by the setup message. It creates skills locally and pushes their cards here.
+- Messages: added and deleted on the site, no login, at most 5 active (`api/messages.js`, private Vercel Blob `messages.json`).
 - Build: `node build.mjs` → `public/` (Vercel runs it on every push to `main`).
-
-Instructions for Claude working in this repo: [CLAUDE.md](CLAUDE.md).

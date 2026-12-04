@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(root, 'public');
 const dir = path.join(root, 'catalog');
+const COLORS = ['green', 'blue', 'purple', 'orange', 'pink', 'teal', 'yellow', 'gray'];
 const list = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(',') : []).map((s) => String(s).trim()).filter(Boolean);
 
 const skills = fs.existsSync(dir)
@@ -19,6 +20,8 @@ const skills = fs.existsSync(dir)
           description: s.description || '',
           category: s.category || 'כללי',
           tags: list(s.tags),
+          icon: s.icon || '✨',
+          color: COLORS.includes(s.color) ? s.color : 'green',
           updated: s.updated || '',
         }];
       } catch (e) {

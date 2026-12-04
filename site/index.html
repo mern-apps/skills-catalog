@@ -11,10 +11,14 @@
   :root {
     --bg: #f6f5f2; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
     --accent: #2f6f5e; --accent-soft: #e3efe9; --chip: #efede8; --danger: #b3261e;
+    --c-green: #dcefe5; --c-blue: #dde8f7; --c-purple: #e9e1f6; --c-orange: #fbe5d3;
+    --c-pink: #f8dfe8; --c-teal: #d6eff0; --c-yellow: #f8efc9; --c-gray: #e8e7e3;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #151614; --card: #1f201e; --text: #ececea; --muted: #a2a29c; --line: #32332f;
-      --accent: #7cc4ad; --accent-soft: #23342e; --chip: #2a2b28; --danger: #f2b8b5; }
+      --accent: #7cc4ad; --accent-soft: #23342e; --chip: #2a2b28; --danger: #f2b8b5;
+      --c-green: #22352c; --c-blue: #222e40; --c-purple: #2f2740; --c-orange: #3d2c1f;
+      --c-pink: #3d2530; --c-teal: #1f3536; --c-yellow: #3a3420; --c-gray: #2b2b29; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 Heebo, system-ui, sans-serif; }
@@ -30,20 +34,26 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
   .chip { border: 0; background: var(--chip); color: var(--text); padding: 6px 14px; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer; }
   .chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 500; box-shadow: inset 0 0 0 1px var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .skill { padding: 0; overflow: hidden; }
+  .skill.hit { box-shadow: 0 0 0 3px var(--accent); }
+  .cover { display: flex; align-items: flex-start; justify-content: space-between; padding: 14px 16px; min-height: 92px; }
+  .cover .icon { font-size: 46px; line-height: 1; }
+  .skill .inner { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .card h3 { margin: 0; font-size: 19px; }
   .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .actions { display: flex; gap: 8px; }
   .cat, .date { font-size: 13px; color: var(--muted); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
   .tag { font-size: 12.5px; background: var(--chip); padding: 2px 9px; border-radius: 6px; color: var(--muted); }
   .copy, .btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
     padding: 5px 11px; border-radius: 9px; font: 500 15px/1.2 Heebo, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
-  .copy.id { font-family: ui-monospace, Consolas, monospace; direction: ltr; }
+  .copy.id { font-family: ui-monospace, Consolas, monospace; direction: ltr; background: var(--card); }
   .copy:hover, .btn:hover { background: var(--accent); color: var(--bg); }
   .btn.primary { background: var(--accent); color: var(--bg); padding: 9px 18px; }
+  .btn.ghost { background: transparent; border-color: var(--line); color: var(--muted); }
   .btn.danger { border-color: var(--danger); color: var(--danger); background: transparent; }
   .btn.danger:hover { background: var(--danger); color: var(--bg); }
   .copy svg, .btn svg { width: 16px; height: 16px; }
@@ -52,10 +62,9 @@
   .compose { gap: 10px; border-style: dashed; margin-top: 16px; }
   .compose label { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
   .compose label input { width: auto; }
+  .newbtn { margin-top: 16px; }
   .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
   .foot { margin-top: 36px; color: var(--muted); font-size: 14px; text-align: center; }
-  .link { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; cursor: pointer; padding: 0; }
-  .login { display: flex; gap: 8px; max-width: 360px; margin: 12px auto 0; }
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg);
     padding: 10px 20px; border-radius: 10px; opacity: 0; transition: .2s; pointer-events: none; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -75,26 +84,22 @@
   <input id="q" type="search" placeholder="חיפוש…" aria-label="חיפוש">
   <div id="top"></div>
   <main id="content"></main>
-  <div class="foot">
-    <span id="built"></span> · <button class="link" id="admin-toggle">ניהול</button>
-    <div id="login-box"></div>
-  </div>
+  <p class="foot" id="built"></p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
-const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-const state = { tab: 'skills', q: '', cat: 'הכל', skills: [], messages: [], pw: store.get('adminPw'), login: false };
+const state = { tab: 'skills', q: '', cat: 'הכל', skills: [], messages: [], max: 5, composing: false, hit: '' };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = (s) => String(s ?? '').toLowerCase();
 const fmtDate = (iso) => iso ? new Date(iso).toLocaleDateString('he-IL') : '';
+const sortMsgs = (l) => l.sort((a, b) => (b.pinned - a.pinned) || b.created.localeCompare(a.created));
 
 function toast(text) {
   const el = $('toast'); el.textContent = text; el.classList.add('show');
-  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1800);
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2000);
 }
 async function copy(text, label) {
   try { await navigator.clipboard.writeText(text); }
@@ -102,9 +107,8 @@ async function copy(text, label) {
   toast(label);
 }
 async function api(method, url, body) {
-  const res = await fetch(url, { method, headers: { 'content-type': 'application/json', 'x-admin-password': state.pw || '' }, body: body ? JSON.stringify(body) : undefined });
+  const res = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401) { state.pw = null; store.set('adminPw', null); }
   if (!res.ok) throw new Error(data.message || 'משהו השתבש');
   return data;
 }
@@ -115,34 +119,40 @@ function renderSkills(q) {
   const list = state.skills.filter((s) => (state.cat === 'הכל' || s.category === state.cat) &&
     norm([s.id, s.title, s.description, s.category, ...s.tags].join(' ')).includes(q));
   $('content').innerHTML = list.length ? `<div class="grid">${list.map((s) => `
-    <article class="card">
-      <div class="row">
+    <article class="card skill${s.id === state.hit ? ' hit' : ''}" id="${esc(s.id)}">
+      <div class="cover" style="background: var(--c-${esc(s.color)})">
+        <span class="icon" aria-hidden="true">${esc(s.icon)}</span>
         <button class="copy id" data-copy="${esc(s.id)}" title="העתקה">${ICON}${esc(s.id)}</button>
-        <span class="cat">${esc(s.category)}</span>
       </div>
-      <h3>${esc(s.title)}</h3>
-      <p>${esc(s.description)}</p>
-      ${s.tags.length ? `<div class="tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+      <div class="inner">
+        <span class="cat">${esc(s.category)}</span>
+        <h3>${esc(s.title)}</h3>
+        <p>${esc(s.description)}</p>
+        ${s.tags.length ? `<div class="tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+      </div>
     </article>`).join('')}</div>`
     : `<p class="empty">${state.skills.length ? 'לא נמצא סקיל מתאים.' : 'עדיין אין סקילים. בקשי מקלוד קוד לבנות סקיל חדש והוא יופיע כאן.'}</p>`;
 }
 
 function renderMessages(q) {
-  $('top').innerHTML = state.pw ? `
+  const canAdd = state.messages.length < state.max;
+  if (!canAdd) state.composing = false;
+  $('top').innerHTML = !canAdd ? '' : state.composing ? `
     <form class="card compose" id="compose">
       <h3>הודעה חדשה</h3>
       <input name="title" placeholder="כותרת" required maxlength="120">
       <textarea name="body" placeholder="התוכן שיועתק (ההוראות לקלוד)" required></textarea>
       <div class="row"><label><input type="checkbox" name="pinned"> להצמיד למעלה</label>
-        <button class="btn primary" type="submit">הוספה</button></div>
-    </form>` : '';
+        <div class="actions"><button class="btn ghost" type="button" data-cancel="1">ביטול</button>
+        <button class="btn primary" type="submit">הוספה</button></div></div>
+    </form>` : `<button class="btn primary newbtn" data-new="1">+ הודעה חדשה</button>`;
   const list = state.messages.filter((m) => norm([m.id, m.title, m.body].join(' ')).includes(q));
   $('content').innerHTML = list.length ? `<div class="list">${list.map((m) => `
     <article class="card msg">
       <div class="row">
         <h3>${m.pinned ? '📌 ' : ''}${esc(m.title)}</h3>
         <div class="actions">
-          ${state.pw ? `<button class="btn danger" data-del="${esc(m.id)}">מחיקה</button>` : ''}
+          <button class="btn danger" data-del="${esc(m.id)}">מחיקה</button>
           <button class="copy" data-msg="${esc(m.id)}">${ICON}העתקה</button>
         </div>
       </div>
@@ -157,9 +167,6 @@ function render() {
   $('n-messages').textContent = `(${state.messages.length})`;
   $('tab-skills').setAttribute('aria-selected', state.tab === 'skills');
   $('tab-messages').setAttribute('aria-selected', state.tab === 'messages');
-  $('admin-toggle').textContent = state.pw ? 'יציאה מניהול' : 'ניהול';
-  $('login-box').innerHTML = state.login && !state.pw
-    ? '<form class="login" id="login"><input type="password" name="pw" placeholder="סיסמת ניהול" aria-label="סיסמת ניהול" required><button class="btn primary">כניסה</button></form>' : '';
   const q = norm(state.q);
   state.tab === 'skills' ? renderSkills(q) : renderMessages(q);
 }
@@ -167,14 +174,11 @@ function render() {
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b || b.type === 'submit') return;
   if (b.id === 'tab-skills' || b.id === 'tab-messages') { state.tab = b.id.slice(4); state.cat = 'הכל'; render(); }
-  else if (b.id === 'admin-toggle') {
-    if (state.pw) { state.pw = null; store.set('adminPw', null); state.login = false; }
-    else state.login = !state.login;
-    render(); if (state.login) document.querySelector('#login input')?.focus();
-  }
   else if (b.dataset.cat) { state.cat = b.dataset.cat; render(); }
   else if (b.dataset.copy) copy(b.dataset.copy, `הועתק: ${b.dataset.copy}`);
   else if (b.dataset.msg) copy(state.messages.find((m) => m.id === b.dataset.msg).body, 'ההודעה הועתקה');
+  else if (b.dataset.new) { state.composing = true; render(); document.querySelector('#compose input')?.focus(); }
+  else if (b.dataset.cancel) { state.composing = false; render(); }
   else if (b.dataset.del) {
     const m = state.messages.find((x) => x.id === b.dataset.del);
     if (!confirm(`למחוק את ההודעה "${m.title}"?`)) return;
@@ -186,20 +190,13 @@ document.addEventListener('click', async (e) => {
 
 document.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const f = e.target;
-  if (f.id === 'login') {
-    state.pw = f.pw.value;
-    try { await api('POST', '/api/messages', { check: true }); store.set('adminPw', state.pw); state.login = false; state.tab = 'messages'; toast('נכנסת למצב ניהול'); }
-    catch (err) { state.pw = null; toast(err.message); }
-    render();
-  } else if (f.id === 'compose') {
-    const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
-    try {
-      const { message } = await api('POST', '/api/messages', { title: f.title.value, body: f.body.value, pinned: f.pinned.checked });
-      state.messages = [message, ...state.messages].sort((a, b) => (b.pinned - a.pinned) || b.created.localeCompare(a.created));
-      toast('ההודעה נוספה'); render();
-    } catch (err) { toast(err.message); btn.disabled = false; if (!state.pw) render(); }
-  }
+  const f = e.target; if (f.id !== 'compose') return;
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+  try {
+    const { message } = await api('POST', '/api/messages', { title: f.title.value, body: f.body.value, pinned: f.pinned.checked });
+    state.messages = sortMsgs([message, ...state.messages]); state.composing = false;
+    toast('ההודעה נוספה'); render();
+  } catch (err) { toast(err.message); btn.disabled = false; }
 });
 $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
 
@@ -207,10 +204,12 @@ Promise.all([
   fetch('data.json', { cache: 'no-store' }).then((r) => r.json()),
   fetch('/api/messages', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ messages: [] })),
 ]).then(([d, m]) => {
-  state.skills = d.skills; state.messages = m.messages || [];
-  if (!state.skills.length && state.messages.length) state.tab = 'messages';
+  state.skills = d.skills; state.messages = m.messages || []; state.max = m.max || 5;
+  state.hit = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+  if (state.messages.some((x) => x.pinned) && !state.hit && state.skills.length <= 1) state.tab = 'messages';
   $('built').textContent = 'עודכן: ' + new Date(d.built).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
   render();
+  if (state.hit) document.getElementById(state.hit)?.scrollIntoView({ block: 'center' });
 }).catch(() => { $('content').innerHTML = '<p class="empty">לא הצלחתי לטעון את הקטלוג. נסי לרענן.</p>'; });
 </script>
 </body>

@@ -1,10 +1,9 @@
 // Messages for the catalog, stored as one private JSON file in Vercel Blob.
-// GET: list (public). POST {title, body, pinned}: add. DELETE ?id=MSG-001: remove.
-// POST and DELETE need the x-admin-password header (ADMIN_PASSWORD env).
+// GET: list. POST {title, body, pinned}: add (only while fewer than MAX are active). DELETE ?id=MSG-001: remove.
 import { get, put } from '@vercel/blob';
-import { timingSafeEqual, createHash } from 'node:crypto';
 
 const FILE = 'messages.json';
+const MAX = 5;
 
 async function load() {
   const res = await get(FILE, { access: 'private', useCache: false });
@@ -15,14 +14,6 @@ async function load() {
 const save = (data) => put(FILE, JSON.stringify(data, null, 2), {
   access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json',
 });
-
-function isAdmin(req) {
-  const given = String(req.headers['x-admin-password'] || '');
-  const real = process.env.ADMIN_PASSWORD || '';
-  if (!given || !real) return false;
-  const h = (s) => createHash('sha256').update(s).digest();
-  return timingSafeEqual(h(given), h(real));
-}
 
 async function readBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -38,17 +29,16 @@ export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const data = await load();
-      return res.status(200).json({ messages: sorted(data.messages) });
+      return res.status(200).json({ messages: sorted(data.messages), max: MAX });
     }
-    if (!isAdmin(req)) return res.status(401).json({ message: 'סיסמה שגויה' });
 
     if (req.method === 'POST') {
       const body = await readBody(req);
-      if (body.check) return res.status(200).json({ ok: true });
-      const title = String(body.title || '').trim();
-      const text = String(body.body || '').trim();
+      const title = String(body.title || '').trim().slice(0, 120);
+      const text = String(body.body || '').trim().slice(0, 20000);
       if (!title || !text) return res.status(400).json({ message: 'צריך כותרת ותוכן' });
       const data = await load();
+      if (data.messages.length >= MAX) return res.status(409).json({ message: `אפשר עד ${MAX} הודעות. מחקי הודעה ישנה קודם.` });
       const msg = {
         id: 'MSG-' + String(data.next).padStart(3, '0'),
         title, body: text, pinned: !!body.pinned, created: new Date().toISOString(),
