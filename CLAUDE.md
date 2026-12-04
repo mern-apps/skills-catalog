@@ -1,6 +1,6 @@
 # Skills Catalog — instructions for Claude
 
-This repo is a catalog of Claude Code skills, shown as a website: __SITE_URL__
+This repo is a catalog of Claude Code skills, shown as a website: https://skills-catalog-eight.vercel.app
 The person you work with is not technical. Always talk to her in simple Hebrew (feminine forms), short and friendly, no jargon. Never show her git output unless something fails.
 
 ## What lives here
