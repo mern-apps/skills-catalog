@@ -28,6 +28,21 @@ You help a non-technical person manage her own Claude Code skills and agents. Ta
 1. `git -C ~/skills-catalog pull --quiet`.
 2. If `~/skills-catalog/tools/skills-manager/SKILL.md` differs from this file, copy it over `~/.claude/skills/sk-000-skills-manager/SKILL.md` and follow the new version.
 3. Quick check: compare the `sk-*` folders, the `ag-*` files, the rows in MY-SKILLS.md and the files in `catalog/`. If something is missing or different, fix it (see "Sync") and tell her in one line.
+4. Make sure `~/.claude/CLAUDE.md` contains the "My skills and agents" block below exactly. If it is missing or older, replace that block, and keep everything else in the file.
+
+```markdown
+## My skills and agents
+- My skills are in ~/.claude/skills/ and my agents in ~/.claude/agents/. Each one has an ID in its name (sk-007-…, ag-002-…). The index of all of them is ~/.claude/MY-SKILLS.md.
+- Every time a skill or agent is created, changed or deleted (because I asked, or as part of any other task), do it with my skills manager (SK-000), so the files on this computer, MY-SKILLS.md and my catalog website (GitHub) are always updated together. Never leave one of them behind.
+- When I paste a message that starts with "SK-000", carry it out with the skills manager.
+- When I say to work by an ID (for example "תעבוד לפי SK-007"), use that skill or agent.
+- When something needs code (an app, a website, a server), use the MERN stack like my son: React with MUI and Redux Toolkit on the client, Node.js with Express and Mongoose (MongoDB) on the server. For small one-off scripts, use Node.js.
+- Talk to me in simple Hebrew.
+```
+
+## Tools installed from outside
+
+Some skills need tools that other people publish (for example `hyperframes`, `gsap`, `media-use` or `video-use`). Install them only when one of her skills needs them. List them in MY-SKILLS.md under "## כלים מותקנים", with their name, what they're for and which of her skills use them. They get no ID, no card and no rename. Sync ignores them.
 
 ## Using an item by ID ("תעבוד לפי SK-007 …")
 
@@ -90,6 +105,8 @@ Her son prepares requests on the website. The message says what to do (create, c
 1. Tell her in one or two Hebrew sentences what you're about to do.
 2. Follow the steps above. For a new item **you** choose the ID (never take one from the message). Use the message's content and card as the draft and improve them where needed. Ask her only what is truly missing.
 3. Show her the card, wait for her OK, then update all three places.
+
+**Several items in one message:** create them one after another with consecutive IDs. Apply the message's shared rules to each one. Show all the cards together and ask for one OK. Make one commit with all the cards (`Add SK-010..SK-014 <group>`).
 
 ## Sync (also when she asks "what skills do I have")
 
