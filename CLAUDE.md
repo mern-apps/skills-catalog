@@ -1,59 +1,75 @@
 # Skills Catalog — instructions for Claude
 
-This repo is a catalog of Claude Code skills, shown as a website: https://skills-catalog-eight.vercel.app
-The person you work with is not technical. Always talk to her in simple Hebrew (feminine forms), short and friendly, no jargon. Never show her git output unless something fails.
+This repo is only the **public catalog** of her skills: a website (https://skills-catalog-eight.vercel.app) that lists each skill's ID, Hebrew title, description, category and tags.
+**The skills themselves live only on her computer**, in `~/.claude/skills/<slug>/SKILL.md`. Never put skill files, prompts or personal content in this repo.
 
-## What lives here
+The person you work with is not technical. Talk to her in simple Hebrew (feminine forms), short and friendly, no jargon. Don't show her git output unless something fails.
 
-- `skills/<slug>/SKILL.md` — one folder per skill. **This is the only folder you create or change.**
-- `messages/` — messages her son writes for her. Read-only for you. Never edit.
-- `site/`, `build.mjs`, `vercel.json` — the website. Never edit.
+## The shared key: the skill ID
 
-Every push to `main` updates the website automatically within about a minute.
+Every skill has an ID `SK-` + 3 digits (e.g. `SK-007`). The same ID appears in two places:
+- her local skill: `metadata.id` in `~/.claude/skills/<slug>/SKILL.md`
+- the catalog: `catalog/SK-007.json` in this repo
 
-## Skill format
+Never reuse or change an ID. A new skill gets the highest ID found in **both** `~/.claude/skills/*/SKILL.md` and `catalog/*.json` (after `git pull`), plus 1.
+
+## Local skill format (on her computer)
 
 ```markdown
 ---
 name: my-skill-slug
-description: What the skill does and when to use it (one or two sentences, English or Hebrew).
+description: What the skill does and when to use it.
 metadata:
   id: SK-007
   title: שם קצר בעברית
-  category: בישול
-  tags: "מתכונים, ארוחות"
-  created: "2026-12-04"
 ---
 
-# Instructions for Claude
+# Instructions
 ...
 ```
 
-Rules:
-- `name` = the folder name: lowercase English letters, digits and hyphens.
-- **ID:** `SK-` + 3 digits. A new skill gets the highest existing ID + 1 (check every `skills/*/SKILL.md` after `git pull`). Never reuse or change an ID.
-- `category`: reuse an existing category if one fits; otherwise make a short new one in Hebrew.
-- `title` in Hebrew — it is what she sees on the website.
-- Keep the description clear: it is how Claude decides when to use the skill.
+`name` = the folder name (lowercase English letters, digits, hyphens).
 
-## When she pastes an ID (e.g. `SK-007`)
+## Catalog entry format (this repo)
 
-1. `git pull` in this repo.
-2. Find the skill whose `metadata.id` matches.
-3. Make sure it is installed: copy `skills/<slug>/` to `~/.claude/skills/<slug>/` (overwrite).
-4. Read its SKILL.md and use it — ask her what she wants to do with it if that isn't clear.
+`catalog/SK-007.json`:
 
-## When she asks for a new skill (or to change one)
+```json
+{
+  "id": "SK-007",
+  "title": "שם קצר בעברית",
+  "description": "משפט או שניים בעברית: מה הסקיל עושה",
+  "category": "בישול",
+  "tags": ["מתכונים", "ארוחות"],
+  "updated": "2026-12-04"
+}
+```
 
-1. `git pull`.
-2. Talk with her until you understand what the skill should do. Ask one simple question at a time.
-3. Create or edit `skills/<slug>/SKILL.md` (and any helper files in that folder). When editing, keep the ID.
-4. Copy the folder to `~/.claude/skills/<slug>/`.
-5. Commit only that folder: `git add skills/<slug> && git commit -m "Add SK-007 <slug>"` (or "Update …"), then `git push`.
-6. Tell her: the ID, the Hebrew title, and that it will appear on the website in about a minute.
+Reuse an existing category when one fits (look at the other catalog files). Only these fields — nothing from the skill's instructions.
 
-If the push is rejected because of new changes: `git pull --rebase`, then push again. If it fails because of permissions, tell her to send a message to her son that "the push was refused" — don't try to fix keys yourself.
+## When she says to work by an ID (e.g. "תעבוד לפי SK-007 ...")
 
-## Keeping her skills in sync
+Find the folder in `~/.claude/skills/` whose SKILL.md has `metadata.id: SK-007`, read it and do what she asked following it. No git needed. If no local skill has that ID, tell her simply that this skill isn't on this computer.
 
-At the start of any catalog work, after `git pull`, copy every folder in `skills/` to `~/.claude/skills/` so her installed skills match the catalog.
+## When she asks for a new skill
+
+1. `git pull` in `~/skills-catalog`.
+2. Ask simple questions, one at a time, until you understand what the skill should do.
+3. Pick the next ID (see above) and create `~/.claude/skills/<slug>/SKILL.md` (plus helper files in that folder if needed).
+4. Create `catalog/<ID>.json` in this repo.
+5. `git add catalog/<ID>.json && git commit -m "Add <ID> <slug>" && git push`.
+6. Tell her the ID and the Hebrew title, and that it will appear on the website in about a minute.
+
+## When she changes or deletes a skill
+
+- Change: edit the local skill (keep its ID). If the title, description, category or tags changed, update `catalog/<ID>.json`, commit and push.
+- Delete (only after she confirms): delete the local folder and `catalog/<ID>.json`, commit and push.
+
+## Git problems
+
+- Push rejected because of new changes: `git pull --rebase`, then push again.
+- Push refused because of permissions: tell her to tell her son that "the push was refused". Don't try to fix keys yourself.
+
+## Never edit
+
+`site/`, `api/`, `build.mjs`, `vercel.json`, `package.json`, this file. Only `catalog/`.

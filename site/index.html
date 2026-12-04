@@ -10,11 +10,11 @@
 <style>
   :root {
     --bg: #f6f5f2; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
-    --accent: #2f6f5e; --accent-soft: #e3efe9; --chip: #efede8;
+    --accent: #2f6f5e; --accent-soft: #e3efe9; --chip: #efede8; --danger: #b3261e;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #151614; --card: #1f201e; --text: #ececea; --muted: #a2a29c; --line: #32332f;
-      --accent: #7cc4ad; --accent-soft: #23342e; --chip: #2a2b28; }
+      --accent: #7cc4ad; --accent-soft: #23342e; --chip: #2a2b28; --danger: #f2b8b5; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 Heebo, system-ui, sans-serif; }
@@ -24,8 +24,9 @@
   .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
   .tab { border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 9px 18px; border-radius: 999px; font: inherit; cursor: pointer; }
   .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 500; }
-  .search { width: 100%; padding: 13px 16px; font: inherit; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); }
-  .search:focus, .tab:focus-visible, .chip:focus-visible, .copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  input, textarea { width: 100%; padding: 12px 14px; font: inherit; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); }
+  textarea { min-height: 140px; resize: vertical; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
   .chip { border: 0; background: var(--chip); color: var(--text); padding: 6px 14px; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer; }
   .chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 500; box-shadow: inset 0 0 0 1px var(--accent); }
@@ -34,19 +35,27 @@
   .card h3 { margin: 0; font-size: 19px; }
   .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .cat { font-size: 13px; color: var(--muted); }
+  .actions { display: flex; gap: 8px; }
+  .cat, .date { font-size: 13px; color: var(--muted); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
   .tag { font-size: 12.5px; background: var(--chip); padding: 2px 9px; border-radius: 6px; color: var(--muted); }
-  .copy { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
-    padding: 5px 11px; border-radius: 9px; font: 500 15px/1.2 ui-monospace, Consolas, monospace; cursor: pointer; direction: ltr; }
-  .copy:hover { background: var(--accent); color: var(--bg); }
-  .copy svg { width: 16px; height: 16px; }
-  .msg .body { white-space: pre-wrap; color: var(--text); background: var(--bg); border-radius: 10px; padding: 12px; font-size: 15.5px; max-height: 260px; overflow: auto; margin: 0; }
-  .msg .copy { font-family: Heebo, system-ui, sans-serif; direction: rtl; }
-  .date { font-size: 13px; color: var(--muted); }
-  .list { display: flex; flex-direction: column; gap: 14px; }
+  .copy, .btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+    padding: 5px 11px; border-radius: 9px; font: 500 15px/1.2 Heebo, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+  .copy.id { font-family: ui-monospace, Consolas, monospace; direction: ltr; }
+  .copy:hover, .btn:hover { background: var(--accent); color: var(--bg); }
+  .btn.primary { background: var(--accent); color: var(--bg); padding: 9px 18px; }
+  .btn.danger { border-color: var(--danger); color: var(--danger); background: transparent; }
+  .btn.danger:hover { background: var(--danger); color: var(--bg); }
+  .copy svg, .btn svg { width: 16px; height: 16px; }
+  .msg .body { white-space: pre-wrap; color: var(--text); background: var(--bg); border-radius: 10px; padding: 12px; font: 15.5px/1.55 Heebo, system-ui, sans-serif; max-height: 260px; overflow: auto; margin: 0; }
+  .list { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+  .compose { gap: 10px; border-style: dashed; margin-top: 16px; }
+  .compose label { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); }
+  .compose label input { width: auto; }
   .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
-  .help { margin-top: 36px; color: var(--muted); font-size: 14.5px; text-align: center; }
+  .foot { margin-top: 36px; color: var(--muted); font-size: 14px; text-align: center; }
+  .link { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; cursor: pointer; padding: 0; }
+  .login { display: flex; gap: 8px; max-width: 360px; margin: 12px auto 0; }
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg);
     padding: 10px 20px; border-radius: 10px; opacity: 0; transition: .2s; pointer-events: none; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -56,87 +65,150 @@
 <body>
 <div class="wrap">
   <h1>הסקילים שלי</h1>
-  <p class="sub">לחצי על המספר כדי להעתיק אותו, ואז הדביקי אותו בקלוד קוד.</p>
+  <p class="sub">לחצי על המספר כדי להעתיק אותו, הדביקי בקלוד קוד וכתבי לו מה את רוצה.</p>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-skills" aria-selected="true">סקילים <span id="n-skills"></span></button>
     <button class="tab" role="tab" id="tab-messages" aria-selected="false">הודעות <span id="n-messages"></span></button>
   </div>
 
-  <input class="search" id="q" type="search" placeholder="חיפוש…" aria-label="חיפוש">
-  <div class="chips" id="chips"></div>
+  <input id="q" type="search" placeholder="חיפוש…" aria-label="חיפוש">
+  <div id="top"></div>
   <main id="content"></main>
-  <p class="help" id="built"></p>
+  <div class="foot">
+    <span id="built"></span> · <button class="link" id="admin-toggle">ניהול</button>
+    <div id="login-box"></div>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
-const state = { tab: 'skills', q: '', cat: 'הכל', data: { skills: [], messages: [] } };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+const state = { tab: 'skills', q: '', cat: 'הכל', skills: [], messages: [], pw: store.get('adminPw'), login: false };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = (s) => String(s ?? '').toLowerCase();
+const fmtDate = (iso) => iso ? new Date(iso).toLocaleDateString('he-IL') : '';
 
+function toast(text) {
+  const el = $('toast'); el.textContent = text; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1800);
+}
 async function copy(text, label) {
   try { await navigator.clipboard.writeText(text); }
   catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-  const el = $('toast'); el.textContent = label; el.classList.add('show');
-  clearTimeout(copy.t); copy.t = setTimeout(() => el.classList.remove('show'), 1600);
+  toast(label);
+}
+async function api(method, url, body) {
+  const res = await fetch(url, { method, headers: { 'content-type': 'application/json', 'x-admin-password': state.pw || '' }, body: body ? JSON.stringify(body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) { state.pw = null; store.set('adminPw', null); }
+  if (!res.ok) throw new Error(data.message || 'משהו השתבש');
+  return data;
+}
+
+function renderSkills(q) {
+  const cats = ['הכל', ...new Set(state.skills.map((s) => s.category))];
+  $('top').innerHTML = `<div class="chips">${cats.map((c) => `<button class="chip" aria-pressed="${c === state.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+  const list = state.skills.filter((s) => (state.cat === 'הכל' || s.category === state.cat) &&
+    norm([s.id, s.title, s.description, s.category, ...s.tags].join(' ')).includes(q));
+  $('content').innerHTML = list.length ? `<div class="grid">${list.map((s) => `
+    <article class="card">
+      <div class="row">
+        <button class="copy id" data-copy="${esc(s.id)}" title="העתקה">${ICON}${esc(s.id)}</button>
+        <span class="cat">${esc(s.category)}</span>
+      </div>
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.description)}</p>
+      ${s.tags.length ? `<div class="tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+    </article>`).join('')}</div>`
+    : `<p class="empty">${state.skills.length ? 'לא נמצא סקיל מתאים.' : 'עדיין אין סקילים. בקשי מקלוד קוד לבנות סקיל חדש והוא יופיע כאן.'}</p>`;
+}
+
+function renderMessages(q) {
+  $('top').innerHTML = state.pw ? `
+    <form class="card compose" id="compose">
+      <h3>הודעה חדשה</h3>
+      <input name="title" placeholder="כותרת" required maxlength="120">
+      <textarea name="body" placeholder="התוכן שיועתק (ההוראות לקלוד)" required></textarea>
+      <div class="row"><label><input type="checkbox" name="pinned"> להצמיד למעלה</label>
+        <button class="btn primary" type="submit">הוספה</button></div>
+    </form>` : '';
+  const list = state.messages.filter((m) => norm([m.id, m.title, m.body].join(' ')).includes(q));
+  $('content').innerHTML = list.length ? `<div class="list">${list.map((m) => `
+    <article class="card msg">
+      <div class="row">
+        <h3>${m.pinned ? '📌 ' : ''}${esc(m.title)}</h3>
+        <div class="actions">
+          ${state.pw ? `<button class="btn danger" data-del="${esc(m.id)}">מחיקה</button>` : ''}
+          <button class="copy" data-msg="${esc(m.id)}">${ICON}העתקה</button>
+        </div>
+      </div>
+      <span class="date">${esc(fmtDate(m.created))}</span>
+      <pre class="body">${esc(m.body)}</pre>
+    </article>`).join('')}</div>`
+    : `<p class="empty">${state.messages.length ? 'לא נמצאה הודעה מתאימה.' : 'אין הודעות כרגע.'}</p>`;
 }
 
 function render() {
-  const { skills, messages } = state.data;
-  $('n-skills').textContent = `(${skills.length})`;
-  $('n-messages').textContent = `(${messages.length})`;
+  $('n-skills').textContent = `(${state.skills.length})`;
+  $('n-messages').textContent = `(${state.messages.length})`;
   $('tab-skills').setAttribute('aria-selected', state.tab === 'skills');
   $('tab-messages').setAttribute('aria-selected', state.tab === 'messages');
+  $('admin-toggle').textContent = state.pw ? 'יציאה מניהול' : 'ניהול';
+  $('login-box').innerHTML = state.login && !state.pw
+    ? '<form class="login" id="login"><input type="password" name="pw" placeholder="סיסמת ניהול" aria-label="סיסמת ניהול" required><button class="btn primary">כניסה</button></form>' : '';
   const q = norm(state.q);
-
-  if (state.tab === 'skills') {
-    const cats = ['הכל', ...new Set(skills.map((s) => s.category))];
-    $('chips').innerHTML = cats.map((c) => `<button class="chip" aria-pressed="${c === state.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
-    const list = skills.filter((s) => (state.cat === 'הכל' || s.category === state.cat) &&
-      norm([s.id, s.title, s.slug, s.description, s.category, ...s.tags].join(' ')).includes(q));
-    $('content').innerHTML = list.length ? `<div class="grid">${list.map((s) => `
-      <article class="card">
-        <div class="row">
-          <button class="copy" data-copy="${esc(s.id)}" title="העתקה">${ICON}${esc(s.id)}</button>
-          <span class="cat">${esc(s.category)}</span>
-        </div>
-        <h3>${esc(s.title)}</h3>
-        <p>${esc(s.description)}</p>
-        ${s.tags.length ? `<div class="tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
-      </article>`).join('')}</div>`
-      : `<p class="empty">${skills.length ? 'לא נמצא סקיל מתאים.' : 'עדיין אין סקילים. בקשי מקלוד קוד לבנות סקיל חדש והוא יופיע כאן.'}</p>`;
-  } else {
-    $('chips').innerHTML = '';
-    const list = messages.filter((m) => norm([m.id, m.title, m.body].join(' ')).includes(q));
-    $('content').innerHTML = list.length ? `<div class="list">${list.map((m, i) => `
-      <article class="card msg">
-        <div class="row">
-          <h3>${m.pinned ? '📌 ' : ''}${esc(m.title || m.id)}</h3>
-          <button class="copy" data-msg="${i}">${ICON}העתקה</button>
-        </div>
-        ${m.date ? `<span class="date">${esc(m.date)}</span>` : ''}
-        <pre class="body">${esc(m.body)}</pre>
-      </article>`).join('')}</div>`
-      : `<p class="empty">${messages.length ? 'לא נמצאה הודעה מתאימה.' : 'אין הודעות כרגע.'}</p>`;
-    state.visibleMessages = list;
-  }
+  state.tab === 'skills' ? renderSkills(q) : renderMessages(q);
 }
 
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b || b.type === 'submit') return;
   if (b.id === 'tab-skills' || b.id === 'tab-messages') { state.tab = b.id.slice(4); state.cat = 'הכל'; render(); }
+  else if (b.id === 'admin-toggle') {
+    if (state.pw) { state.pw = null; store.set('adminPw', null); state.login = false; }
+    else state.login = !state.login;
+    render(); if (state.login) document.querySelector('#login input')?.focus();
+  }
   else if (b.dataset.cat) { state.cat = b.dataset.cat; render(); }
   else if (b.dataset.copy) copy(b.dataset.copy, `הועתק: ${b.dataset.copy}`);
-  else if (b.dataset.msg) copy(state.visibleMessages[+b.dataset.msg].body, 'ההודעה הועתקה');
+  else if (b.dataset.msg) copy(state.messages.find((m) => m.id === b.dataset.msg).body, 'ההודעה הועתקה');
+  else if (b.dataset.del) {
+    const m = state.messages.find((x) => x.id === b.dataset.del);
+    if (!confirm(`למחוק את ההודעה "${m.title}"?`)) return;
+    try { await api('DELETE', `/api/messages?id=${encodeURIComponent(m.id)}`); state.messages = state.messages.filter((x) => x !== m); toast('ההודעה נמחקה'); }
+    catch (err) { toast(err.message); }
+    render();
+  }
+});
+
+document.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'login') {
+    state.pw = f.pw.value;
+    try { await api('POST', '/api/messages', { check: true }); store.set('adminPw', state.pw); state.login = false; state.tab = 'messages'; toast('נכנסת למצב ניהול'); }
+    catch (err) { state.pw = null; toast(err.message); }
+    render();
+  } else if (f.id === 'compose') {
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    try {
+      const { message } = await api('POST', '/api/messages', { title: f.title.value, body: f.body.value, pinned: f.pinned.checked });
+      state.messages = [message, ...state.messages].sort((a, b) => (b.pinned - a.pinned) || b.created.localeCompare(a.created));
+      toast('ההודעה נוספה'); render();
+    } catch (err) { toast(err.message); btn.disabled = false; if (!state.pw) render(); }
+  }
 });
 $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
 
-fetch('data.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
-  state.data = d;
-  if (!d.skills.length && d.messages.length) state.tab = 'messages';
+Promise.all([
+  fetch('data.json', { cache: 'no-store' }).then((r) => r.json()),
+  fetch('/api/messages', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ messages: [] })),
+]).then(([d, m]) => {
+  state.skills = d.skills; state.messages = m.messages || [];
+  if (!state.skills.length && state.messages.length) state.tab = 'messages';
   $('built').textContent = 'עודכן: ' + new Date(d.built).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
   render();
 }).catch(() => { $('content').innerHTML = '<p class="empty">לא הצלחתי לטעון את הקטלוג. נסי לרענן.</p>'; });
