@@ -1,6 +1,8 @@
 // Messages for the catalog, stored as one private JSON file in Vercel Blob.
 // GET: list. POST {title, body, pinned}: add (only while fewer than MAX are active). DELETE ?id=MSG-001: remove.
+// POST and DELETE need the x-code header (MESSAGES_CODE env).
 import { get, put } from '@vercel/blob';
+import { timingSafeEqual, createHash } from 'node:crypto';
 
 const FILE = 'messages.json';
 const MAX = 5;
@@ -14,6 +16,14 @@ async function load() {
 const save = (data) => put(FILE, JSON.stringify(data, null, 2), {
   access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json',
 });
+
+function codeOk(req) {
+  const given = String(req.headers['x-code'] || '');
+  const real = process.env.MESSAGES_CODE || '';
+  if (!given || !real) return false;
+  const h = (s) => createHash('sha256').update(s).digest();
+  return timingSafeEqual(h(given), h(real));
+}
 
 async function readBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -31,6 +41,8 @@ export default async function handler(req, res) {
       const data = await load();
       return res.status(200).json({ messages: sorted(data.messages), max: MAX });
     }
+
+    if (!codeOk(req)) return res.status(401).json({ message: 'קוד שגוי' });
 
     if (req.method === 'POST') {
       const body = await readBody(req);

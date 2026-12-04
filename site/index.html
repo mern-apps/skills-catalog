@@ -77,7 +77,7 @@
   <p class="sub">לחצי על המספר כדי להעתיק אותו, הדביקי בקלוד קוד וכתבי לו מה את רוצה.</p>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-skills" aria-selected="true">סקילים <span id="n-skills"></span></button>
+    <button class="tab" role="tab" id="tab-skills" aria-selected="true">קטלוג <span id="n-skills"></span></button>
     <button class="tab" role="tab" id="tab-messages" aria-selected="false">הודעות <span id="n-messages"></span></button>
   </div>
 
@@ -106,10 +106,15 @@ async function copy(text, label) {
   catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
   toast(label);
 }
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+state.code = store.get('msgCode') || '';
 async function api(method, url, body) {
-  const res = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const res = await fetch(url, { method, headers: { 'content-type': 'application/json', 'x-code': state.code }, body: body ? JSON.stringify(body) : undefined });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401) { state.code = ''; store.set('msgCode', null); }
   if (!res.ok) throw new Error(data.message || 'משהו השתבש');
+  store.set('msgCode', state.code);
   return data;
 }
 
@@ -117,7 +122,7 @@ function renderSkills(q) {
   const cats = ['הכל', ...new Set(state.skills.map((s) => s.category))];
   $('top').innerHTML = `<div class="chips">${cats.map((c) => `<button class="chip" aria-pressed="${c === state.cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
   const list = state.skills.filter((s) => (state.cat === 'הכל' || s.category === state.cat) &&
-    norm([s.id, s.title, s.description, s.category, ...s.tags].join(' ')).includes(q));
+    norm([s.id, s.title, s.description, s.category, s.type === 'agent' ? 'סוכן agent' : 'סקיל skill', ...s.tags].join(' ')).includes(q));
   $('content').innerHTML = list.length ? `<div class="grid">${list.map((s) => `
     <article class="card skill${s.id === state.hit ? ' hit' : ''}" id="${esc(s.id)}">
       <div class="cover" style="background: var(--c-${esc(s.color)})">
@@ -125,7 +130,7 @@ function renderSkills(q) {
         <button class="copy id" data-copy="${esc(s.id)}" title="העתקה">${ICON}${esc(s.id)}</button>
       </div>
       <div class="inner">
-        <span class="cat">${esc(s.category)}</span>
+        <span class="cat">${s.type === 'agent' ? 'סוכן · ' : ''}${esc(s.category)}</span>
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.description)}</p>
         ${s.tags.length ? `<div class="tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
@@ -142,6 +147,7 @@ function renderMessages(q) {
       <h3>הודעה חדשה</h3>
       <input name="title" placeholder="כותרת" required maxlength="120">
       <textarea name="body" placeholder="התוכן שיועתק (ההוראות לקלוד)" required></textarea>
+      ${state.code ? '' : '<input name="code" type="password" inputmode="numeric" placeholder="קוד" aria-label="קוד" required>'}
       <div class="row"><label><input type="checkbox" name="pinned"> להצמיד למעלה</label>
         <div class="actions"><button class="btn ghost" type="button" data-cancel="1">ביטול</button>
         <button class="btn primary" type="submit">הוספה</button></div></div>
@@ -181,7 +187,8 @@ document.addEventListener('click', async (e) => {
   else if (b.dataset.cancel) { state.composing = false; render(); }
   else if (b.dataset.del) {
     const m = state.messages.find((x) => x.id === b.dataset.del);
-    if (!confirm(`למחוק את ההודעה "${m.title}"?`)) return;
+    if (!state.code) { const c = prompt(`כדי למחוק את "${m.title}" הקלידי קוד:`); if (!c) return; state.code = c.trim(); }
+    else if (!confirm(`למחוק את ההודעה "${m.title}"?`)) return;
     try { await api('DELETE', `/api/messages?id=${encodeURIComponent(m.id)}`); state.messages = state.messages.filter((x) => x !== m); toast('ההודעה נמחקה'); }
     catch (err) { toast(err.message); }
     render();
@@ -192,11 +199,15 @@ document.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target; if (f.id !== 'compose') return;
   const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+  if (f.code) state.code = f.code.value.trim();
   try {
     const { message } = await api('POST', '/api/messages', { title: f.title.value, body: f.body.value, pinned: f.pinned.checked });
     state.messages = sortMsgs([message, ...state.messages]); state.composing = false;
     toast('ההודעה נוספה'); render();
-  } catch (err) { toast(err.message); btn.disabled = false; }
+  } catch (err) {
+    toast(err.message); btn.disabled = false;
+    if (!state.code && !f.code) { const t = f.title.value, b = f.body.value; render(); const n = $('compose'); n.title.value = t; n.body.value = b; }
+  }
 });
 $('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
 

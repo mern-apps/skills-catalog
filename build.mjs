@@ -16,6 +16,7 @@ const skills = fs.existsSync(dir)
         const s = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, ''));
         return [{
           id: s.id || f.replace(/\.json$/, ''),
+          type: s.type === 'agent' || /^AG-/.test(s.id || f) ? 'agent' : 'skill',
           title: s.title || s.slug || s.id,
           description: s.description || '',
           category: s.category || 'כללי',

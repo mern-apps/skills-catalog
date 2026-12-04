@@ -4,6 +4,6 @@ A very simple website that shows a visual card per Claude Code skill (ID, icon, 
 
 - Site: https://skills-catalog-eight.vercel.app (`#SK-007` highlights a card)
 - Cards: `catalog/SK-NNN.json`. The skills themselves stay on the owner's computer (`~/.claude/skills/sk-NNN-<slug>/`), linked by ID.
-- Skill builder: `tools/skill-builder/SKILL.md` (SK-000), installed on her computer by the setup message. It creates skills locally and pushes their cards here.
-- Messages: added and deleted on the site, no login, at most 5 active (`api/messages.js`, private Vercel Blob `messages.json`).
+- Skills manager: `tools/skills-manager/SKILL.md` (SK-000), installed on her computer by the setup message. It creates, changes and deletes skills and agents and keeps her files, her index (`~/.claude/MY-SKILLS.md`) and these cards in sync.
+- Messages: added and deleted on the site with the messages code (env `MESSAGES_CODE`), at most 5 active (`api/messages.js`, private Vercel Blob `messages.json`).
 - Build: `node build.mjs` → `public/` (Vercel runs it on every push to `main`).
