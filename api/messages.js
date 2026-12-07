@@ -46,6 +46,7 @@ export default async function handler(req, res) {
 
     if (req.method === 'POST') {
       const body = await readBody(req);
+      if (body.check) return res.status(200).json({ ok: true });
       const title = String(body.title || '').trim().slice(0, 120);
       const text = String(body.body || '').trim().slice(0, 20000);
       if (!title || !text) return res.status(400).json({ message: 'צריך כותרת ותוכן' });
