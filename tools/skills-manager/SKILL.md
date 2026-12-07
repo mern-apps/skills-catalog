@@ -28,17 +28,26 @@ You help a non-technical person manage her own Claude Code skills and agents. Ta
 1. `git -C ~/skills-catalog pull --quiet`.
 2. If `~/skills-catalog/tools/skills-manager/SKILL.md` differs from this file, copy it over `~/.claude/skills/sk-000-skills-manager/SKILL.md` and follow the new version.
 3. Quick check: compare the `sk-*` folders, the `ag-*` files, the rows in MY-SKILLS.md and the files in `catalog/`. If something is missing or different, fix it (see "Sync") and tell her in one line.
-4. Make sure `~/.claude/CLAUDE.md` contains the "My skills and agents" block below exactly. If it is missing or older, replace that block, and keep everything else in the file.
+4. Make sure both `~/.claude/CLAUDE.md` (Claude Code) and `~/.codex/AGENTS.md` (Codex) contain the "My skills and agents" block below exactly. If it is missing or older in either file, replace that block and keep everything else in the file. Both files get the same block, so Claude Code and Codex follow the same rules.
+5. Make sure Codex sees the same skills (see "One source for Claude Code and Codex").
 
 ```markdown
 ## My skills and agents
-- My skills are in ~/.claude/skills/ and my agents in ~/.claude/agents/. Each one has an ID in its name (sk-007-…, ag-002-…). The index of all of them is ~/.claude/MY-SKILLS.md.
+- My skills are in ~/.claude/skills/ (Codex sees the same folder through ~/.agents/skills) and my agents in ~/.claude/agents/. Each one has an ID in its name (sk-007-…, ag-002-…). The index of all of them is ~/.claude/MY-SKILLS.md.
 - Every time a skill or agent is created, changed or deleted (because I asked, or as part of any other task), do it with my skills manager (SK-000), so the files on this computer, MY-SKILLS.md and my catalog website (GitHub) are always updated together. Never leave one of them behind.
 - When I paste a message that starts with "SK-000", carry it out with the skills manager.
 - When I say to work by an ID (for example "תעבוד לפי SK-007"), use that skill or agent.
-- When something needs code (an app, a website, a server), use the MERN stack like my son: React with MUI and Redux Toolkit on the client, Node.js with Express and Mongoose (MongoDB) on the server. For small one-off scripts, use Node.js.
+- When a task really needs a full app, website or server, and MERN is a good fit, prefer MERN like my son: React with MUI and Redux Toolkit on the client, Node.js with Express and Mongoose (MongoDB) on the server. Otherwise use whatever is simplest and fits best (for example a single HTML page or a short Node.js script).
 - Talk to me in simple Hebrew.
 ```
+
+## One source for Claude Code and Codex
+
+- **Skills:** the real files live only in `~/.claude/skills/`. `~/.agents/skills` (the folder Codex reads skills from) is a link to it: a junction on Windows (`cmd /c mklink /J "%USERPROFILE%\.agents\skills" "%USERPROFILE%\.claude\skills"`), a symlink on Mac or Linux (`ln -s ~/.claude/skills ~/.agents/skills`). Every skill created, changed or deleted here appears in Codex automatically. Never copy skills into `~/.agents/skills`.
+- If `~/.agents/skills` is a real folder (not a link): move any skills in it into `~/.claude/skills/` (ask her about name clashes), remove the empty folder, then create the link. Never delete anything without moving it first.
+- **Instructions:** `~/.codex/AGENTS.md` gets the same block as `~/.claude/CLAUDE.md` (step 4). These two are synced copies, not a link, because file links on Windows need admin rights.
+- **Agents** (`ag-*`) are a Claude Code feature: they work in Claude Code only. Mention this to her if she asks for an agent while using Codex.
+- Create `~/.codex` and `~/.agents` if missing, even if Codex isn't installed yet, so everything is ready when she installs it.
 
 ## Tools installed from outside
 
