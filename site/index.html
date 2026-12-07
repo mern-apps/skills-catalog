@@ -74,7 +74,7 @@
 <body>
 <div class="wrap">
   <h1>הסקילים שלי</h1>
-  <p class="sub">לחצי על המספר כדי להעתיק אותו, הדביקי בקלוד קוד וכתבי לו מה את רוצה.</p>
+  <p class="sub">לחצי על המספר כדי להעתיק אותו, הדביקי ב-Codex וכתבי לו מה את רוצה.</p>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-skills" aria-selected="true">קטלוג <span id="n-skills"></span></button>
@@ -136,7 +136,7 @@ function renderSkills(q) {
         ${s.tags.length ? `<div class="tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
       </div>
     </article>`).join('')}</div>`
-    : `<p class="empty">${state.skills.length ? 'לא נמצא סקיל מתאים.' : 'עדיין אין סקילים. בקשי מקלוד קוד לבנות סקיל חדש והוא יופיע כאן.'}</p>`;
+    : `<p class="empty">${state.skills.length ? 'לא נמצא סקיל מתאים.' : 'עדיין אין סקילים. בקשי מ-Codex לבנות סקיל חדש והוא יופיע כאן.'}</p>`;
 }
 
 function renderMessages(q) {
@@ -146,7 +146,7 @@ function renderMessages(q) {
     <form class="card compose" id="compose">
       <h3>הודעה חדשה</h3>
       <input name="title" placeholder="כותרת" required maxlength="120">
-      <textarea name="body" placeholder="התוכן שיועתק (ההוראות לקלוד)" required></textarea>
+      <textarea name="body" placeholder="התוכן שיועתק (ההוראות ל-Codex)" required></textarea>
       ${state.code ? '' : '<input name="code" type="password" inputmode="numeric" placeholder="קוד" aria-label="קוד" required>'}
       <div class="row"><label><input type="checkbox" name="pinned"> להצמיד למעלה</label>
         <div class="actions"><button class="btn ghost" type="button" data-cancel="1">ביטול</button>
