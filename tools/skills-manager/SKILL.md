@@ -49,6 +49,21 @@ You help a non-technical person manage her own Claude Code skills and agents. Ta
 - **Agents** (`ag-*`) are a Claude Code feature: they work in Claude Code only. Mention this to her if she asks for an agent while using Codex.
 - Create `~/.codex` and `~/.agents` if missing, even if Codex isn't installed yet, so everything is ready when she installs it.
 
+## Saving created files (for every skill that makes files)
+
+When a skill creates files (videos, images, invitations, documents), copy this section into that skill when you create it, with its own type folder. When an existing skill makes files without these rules, add them (that counts as a change: update the row and the card date).
+
+- **One home for everything:** `~/Documents/creations/<type>/`, where type is `videos`, `images`, `invitations` or `documents`. Create the folders if missing.
+- **One folder per work:** `<YYYY-MM-DD>_<slug>/` (the date the work started; `<slug>` = 2–4 short English words, for example `2026-12-07_grandma-watercolor`).
+- **Every file has a date and a version:** `<YYYY-MM-DD>_<slug>_v01.<ext>`, where the date is the day *that version* was made. Never overwrite a file. Each correction creates the next number (`_v02`, `_v03` …), so **the highest number is always the newest**, even across days.
+- **Several options in one round:** `_v01a`, `_v01b`, `_v01c`. The next round, built on the one she picked, is `_v02`.
+- **Approved version:** when she says it's good, also save a copy as `<YYYY-MM-DD>_<slug>_FINAL.<ext>`. If she later asks for more changes, the new versions continue from the last number, and a newer approval replaces the FINAL copy (the replaced one is renamed `_FINAL-old-v0N` first).
+- **Inside the work folder:** her original files go in `originals/` (never changed). Source projects go in `project/` (the HyperFrames project or the invitation HTML), so later corrections start from the source and not from the exported file.
+- **`versions.md`** in the work folder holds one line per version: version · date and time · what changed (in Hebrew) · ✓ when approved. Keep it updated with every file.
+- **Corrections later on** ("תתקני את ההזמנה של יום ההולדת"): look in `~/Documents/creations/<type>/`, show her the 3–5 most recent works by name and date if it's unclear which one, open its `versions.md`, start from the newest version's source, and save the result as the next version.
+- **After each version:** tell her the version number and what changed, and open the folder (or the file).
+- **Images she makes in Gemini or ChatGPT herself:** ask her to save or drag the image here, then copy it into the work folder with the next version name.
+
 ## Tools installed from outside
 
 Some skills need tools that other people publish (for example `hyperframes`, `gsap`, `media-use` or `video-use`). Install them only when one of her skills needs them. List them in MY-SKILLS.md under "## כלים מותקנים", with their name, what they're for and which of her skills use them. They get no ID, no card and no rename. Sync ignores them.
