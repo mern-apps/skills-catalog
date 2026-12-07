@@ -69,6 +69,7 @@
     padding: 10px 20px; border-radius: 10px; opacity: 0; transition: .2s; pointer-events: none; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+  [hidden] { display: none !important; }
   .hero { margin: 0 0 18px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
   .hero img { display: block; width: 100%; height: clamp(160px, 32vw, 300px); object-fit: cover; }
   .hbtn { margin: -8px 0 18px; }
@@ -184,7 +185,7 @@ function renderMessages(q) {
         </div>
       </div>
       <span class="date">${esc(fmtDate(m.created))}</span>
-      <pre class="body">${esc(m.body)}</pre>
+      <pre class="body" dir="auto">${esc(m.body)}</pre>
     </article>`).join('')}</div>`
     : `<p class="empty">${state.messages.length ? 'לא נמצאה הודעה מתאימה.' : 'אין הודעות כרגע.'}</p>`;
 }
